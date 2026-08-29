@@ -1,0 +1,28 @@
+# Run after portal and API DNS records have been created and validated.
+# Replace values or load deployment/azure.env first.
+
+source ./azure.env
+
+az containerapp hostname add \
+  --hostname "$PORTAL_DOMAIN" \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$FRONTEND_APP"
+
+az containerapp hostname bind \
+  --hostname "$PORTAL_DOMAIN" \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$FRONTEND_APP" \
+  --environment "$CONTAINERAPPS_ENV" \
+  --validation-method CNAME
+
+az containerapp hostname add \
+  --hostname "$API_DOMAIN" \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$BACKEND_APP"
+
+az containerapp hostname bind \
+  --hostname "$API_DOMAIN" \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$BACKEND_APP" \
+  --environment "$CONTAINERAPPS_ENV" \
+  --validation-method CNAME

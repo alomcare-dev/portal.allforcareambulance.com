@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local database (SQLite fallback)
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+
+# Environment / secrets
+.env
+.env.local
+deployment/azure.env
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
