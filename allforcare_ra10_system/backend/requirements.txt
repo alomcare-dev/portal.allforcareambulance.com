@@ -5,5 +5,9 @@ pydantic==2.10.4
 pydantic-settings==2.7.0
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
+# passlib 1.7.4 reads bcrypt.__about__.__version__, removed in bcrypt 4.1.
+# Leaving bcrypt unpinned resolves to 5.x and startup fails before the admin
+# user is seeded. Pin until passlib ships a release that supports bcrypt 4.1+.
+bcrypt==4.0.1
 python-multipart==0.0.20
 psycopg[binary]==3.2.3
